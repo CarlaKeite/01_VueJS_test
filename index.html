@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vue App</title>
+</head>
+<body>
+  <div id="app">
+    <h1>{{ saudacao }}</h1>
+
+    <!-- Input para o nome -->
+    <input v-model="nome" placeholder="Digite seu nome" />
+    <p>👋 Olá, {{ nome }}!</p>
+
+    <!-- Botão para trocar a saudação -->
+    <button @click="trocarSaudacao">Trocar Saudação</button>
+
+    <hr />
+
+    <!-- Contador -->
+    <h2>Contador: {{ contador }}</h2>
+    <button @click="contador++">+1</button>
+    <button @click="contador--">-1</button>
+  </div>
+
+  <!-- Vue.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.js"></script>
+
+  <script>
+  new Vue({
+    el: '#app',
+    data: {
+      nome: '',
+      saudacao: 'Bem-vindo ao Vue.js!',
+      contador: 0
+    },
+    methods: {
+      trocarSaudacao() {
+        this.saudacao = 'Vue é incrível! 🚀'
+      }
+    },
+    watch: {
+      nome(newVal) {
+        localStorage.setItem('nome', newVal);
+      },
+      contador(newVal) {
+        localStorage.setItem('contador', newVal);
+      }
+    },
+    mounted() {
+      // Carrega os dados salvos, se existirem
+      const nomeSalvo = localStorage.getItem('nome');
+      const contadorSalvo = localStorage.getItem('contador');
+
+      if (nomeSalvo) {
+        this.nome = nomeSalvo;
+      }
+
+      if (contadorSalvo) {
+        this.contador = parseInt(contadorSalvo);
+      }
+    }
+  });
+</script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      padding: 20px;
+      text-align: center;
+    }
+    input {
+      padding: 8px;
+      margin: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 8px 12px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</body>
+</html>
+
